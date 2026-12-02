@@ -220,9 +220,9 @@ html[dir="rtl"] .axis .ticks i { transform: translateX(50%); }
 .fact .num { font-size: 2.1rem; line-height: 1; display: block; color: var(--sand); }
 .fact small { color: var(--muted); font-size: .78rem; line-height: 1.4; display: block; margin-top: .2rem; }
 
-.more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule); margin-top: 1rem; }
-.more article { padding-block: 1.2rem; padding-inline: 0 1.2rem; border-bottom: 1px solid var(--rule); }
-.more article:not(:nth-child(3n+1)) { padding-inline-start: 1.2rem; border-inline-start: 1px solid var(--rule); }
+.more { border-top: 1px solid var(--rule); margin-top: 1rem; }
+.more article { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(1.25rem, 4vw, 3rem); align-items: start; padding-block: 1.4rem; border-bottom: 1px solid var(--rule); }
+.more article > p:last-child { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; max-width: 60ch; }
 .more h3 { font-size: 1rem; font-weight: 500; }
 .more .meta { margin-top: .15rem; }
 .more p { margin-top: .5rem; font-size: .9rem; color: rgba(239, 231, 214, .86); }
@@ -281,14 +281,13 @@ footer { padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: .8rem; ba
   .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .flow li:nth-child(3) { padding-inline-start: 0; border-inline-start: 0; }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .more { grid-template-columns: 1fr 1fr; }
-  .more article:not(:nth-child(3n+1)) { padding-inline-start: 0; border-inline-start: 0; }
-  .more article:nth-child(2n) { padding-inline-start: 1.2rem; border-inline-start: 1px solid var(--rule); }
+
 }
 @media (max-width: 560px) {
   .top nav { display: none; }
   .thesis { font-size: 1.35rem; }
-  .more { grid-template-columns: 1fr; }
+  .more article { grid-template-columns: 1fr; }
+  .more article > p:last-child { grid-column: 1; grid-row: auto; margin-top: .5rem; }
   .more article:nth-child(2n) { padding-inline-start: 0; border-inline-start: 0; }
   .mrow, .axis { grid-template-columns: 7.5rem 1fr 3rem; }
   .path li { grid-template-columns: 1fr; gap: .2rem; }
@@ -348,7 +347,7 @@ footer { padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: .8rem; ba
       <div class="ask-intro">
         <h2 id="ask-title" data-ar="اسأل أعمالي">Ask my work a question</h2>
         <p class="sub" data-ar="الإجابات تأتي فقط من حقائق عن مشاريعي وأدواري، بالعربي أو الإنجليزي.">Answers come only from facts about my projects and roles, in English or Arabic.</p>
-        <p class="how" data-ar="هذا المربع يشغّل خوارزمية BM25 مع قائمة مرادفات صغيرة على &lt;span class=&quot;fc&quot;&gt;30&lt;/span&gt; حقيقة من سيرتي، داخل متصفحك. لا يولّد أي نص: كل إجابة جملة كتبتها أنا، مرتبة حسب صلتها بسؤالك.">This box runs BM25 with a small synonym list over <span class="fc">30</span> facts from my CV, in your browser. It generates nothing: every answer is a sentence I wrote, ranked by relevance.</p>
+        <p class="how" data-ar="هذا المربع يشغّل خوارزمية BM25 مع قائمة مرادفات صغيرة على &lt;span class=&quot;fc&quot;&gt;26&lt;/span&gt; حقيقة من سيرتي، داخل متصفحك. لا يولّد أي نص: كل إجابة جملة كتبتها أنا، مرتبة حسب صلتها بسؤالك.">This box runs BM25 with a small synonym list over <span class="fc">26</span> facts from my CV, in your browser. It generates nothing: every answer is a sentence I wrote, ranked by relevance.</p>
       </div>
       <div class="ask" role="group" aria-labelledby="ask-title">
         <form id="ask-form" role="search">
@@ -367,7 +366,7 @@ footer { padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: .8rem; ba
     <div class="wrap">
       <div class="sec-head">
         <h2 data-ar="الأعمال">Work</h2>
-        <p data-ar="مشروعان بالتفصيل، ثم البقية. الأرقام من تقييم كل مشروع نفسه.">Two projects in depth, then the rest. Figures come from each project's own evaluation.</p>
+        <p data-ar="مشروعان بالتفصيل، ومعهما مشروع تخرجي من الجامعة. الأرقام من تقييم كل مشروع نفسه.">Two projects in depth, plus my university graduation project. Figures come from each project's own evaluation.</p>
       </div>
 
       <article class="case" id="mirqab">
@@ -425,34 +424,9 @@ footer { padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: .8rem; ba
 
       <div class="more" aria-label="More work">
         <article>
-          <h3 data-ar="وكيل تكاليف الرحلات">Trip-cost agent</h3>
-          <p class="meta" data-ar="مشروع جانبي، 2026">Side project, 2026</p>
-          <p data-ar="وكيل بـ LangGraph يقدّر تكاليف الرحلات، يعمل على نموذج Qwen2.5-1.5B-Instruct محلياً عبر Colab T4.">A LangGraph agent that estimates trip costs, running a local Qwen2.5-1.5B-Instruct model on a Colab T4.</p>
-        </article>
-        <article>
           <h3>AutoGate</h3>
           <p class="meta" data-ar="مشروع التخرج، جامعة الملك سعود، 2025">KSU graduation project, 2025</p>
           <p data-ar="بوابة مواقف بدون لمس تقرأ لوحات السيارات لحظياً، وتسجل الدخول في MySQL، وتعرضه في لوحة تحكم PHP.">A touch-free parking gate that reads license plates in real time, logs entries in MySQL and shows them on a PHP web dashboard.</p>
-        </article>
-        <article>
-          <h3 data-ar="مصنّف الخطوط العربية">Arabic calligraphy classifier</h3>
-          <p class="meta" data-ar="تحدي أكاديمية علو على Kaggle، 2026">Olo Academy Kaggle challenge, 2026</p>
-          <p data-ar="تصنيف صور لـ 12 نوعاً من الخطوط العربية، بتقييم Macro-F1.">Image classification of 12 Arabic calligraphy styles, scored by Macro-F1.</p>
-        </article>
-        <article>
-          <h3 data-ar="مصنّف مشاهد Intel">Intel scene classifier</h3>
-          <p class="meta" data-ar="مسابقة مصغرة في المعسكر، 2026">Bootcamp mini-competition, 2026</p>
-          <p data-ar="شبكة CNN مبنية من الصفر بـ PyTorch لـ 6 فئات من المشاهد، مرتبة حسب دقة الاختبار.">A CNN built from scratch in PyTorch for 6 scene classes, ranked on test accuracy.</p>
-        </article>
-        <article>
-          <h3 data-ar="مصنّف الزهور">Flower classifier</h3>
-          <p class="meta" data-ar="معمل في المعسكر، 2026">Bootcamp lab, 2026</p>
-          <p data-ar="تعلم بالنقل على ResNet18 مع تجميد الأساس ورأس تصنيف جديد في PyTorch.">Transfer learning with a frozen ResNet18 backbone and a new head in PyTorch.</p>
-        </article>
-        <article>
-          <h3 data-ar="معامل المعسكر">Bootcamp labs</h3>
-          <p class="meta" data-ar="AIEP، سبتمبر إلى نوفمبر 2026">AIEP, Sep to Nov 2026</p>
-          <p data-ar="الانتشار العكسي من الصفر، والمحوّلات، وكشف الأجسام بـ YOLOS، وViT وCLIP وWhisper، ووكلاء LangGraph.">Backpropagation from scratch, transformers, YOLOS detection, ViT, CLIP, Whisper and LangGraph agents.</p>
         </article>
       </div>
     </div>
@@ -472,7 +446,7 @@ footer { padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: .8rem; ba
         </table>
       </div>
       <ul class="tools" aria-label="Tools">
-        <li>Python</li><li>SQL</li><li>PyTorch</li><li>Hugging Face Transformers</li><li>scikit-learn</li><li>pandas</li><li>NumPy</li><li>FAISS</li><li>LangGraph</li><li>Power BI</li><li>Git / GitHub</li><li>Jupyter / Colab</li>
+        <li>Python</li><li>SQL</li><li>PyTorch</li><li>Hugging Face Transformers</li><li>scikit-learn</li><li>pandas</li><li>NumPy</li><li>FAISS</li><li>Power BI</li><li>Git / GitHub</li><li>Jupyter / Colab</li>
       </ul>
     </div>
   </section>
@@ -573,11 +547,7 @@ const FACTS = [
   ["Deraa", "A fine-tuned AraBERT classifier routes Arabic policy passages to 22 subdomains, benchmarked against a TF-IDF baseline.", "درع", "نموذج AraBERT مضبوط يوجّه مقاطع السياسات العربية إلى 22 مجالاً فرعياً، مقارنةً بنموذج TF-IDF أساسي."],
   ["Deraa", "A local LLM judge returns structured JSON behind an evidence guard that blocks hallucinations by checking every quote exists word for word; scores are computed in code, not by the LLM.", "درع", "نموذج لغوي محلي يصدر أحكامه بصيغة JSON منظمة، وخلفه حارس أدلة يمنع الهلوسة بالتحقق من وجود كل اقتباس حرفياً، ودرجات الامتثال تُحسب بالكود لا بالنموذج."],
   ["Deraa", "Runs fully offline on local models, chosen over a cloud API for reliability and data privacy.", "درع", "يعمل بالكامل دون اتصال على نماذج محلية، لموثوقية أعلى وحماية خصوصية البيانات."],
-  ["Trip agent", "Built a LangGraph agent that estimates trip costs, running a local Qwen2.5-1.5B-Instruct LLM on a Colab T4 GPU.", "وكيل الرحلات", "بنيت وكيلاً بـ LangGraph يقدّر تكاليف الرحلات، يعمل على نموذج لغوي محلي Qwen2.5-1.5B-Instruct عبر Colab T4."],
   ["AutoGate", "KSU graduation project: a touch-free parking gate that reads license plates in real time with computer vision, logs entries in MySQL and shows them on a PHP web dashboard.", "AutoGate", "مشروع تخرجي من جامعة الملك سعود: بوابة مواقف تقرأ لوحات السيارات لحظياً بالرؤية الحاسوبية، وتسجل الدخول في MySQL مع لوحة تحكم PHP."],
-  ["Kaggle", "Competed in the Olo Academy Arabic calligraphy classification challenge: 12 script classes, scored by Macro-F1.", "Kaggle", "شاركت في تحدي أكاديمية علو لتصنيف الخطوط العربية على Kaggle: ‏12 نوعاً من الخطوط، والتقييم بمقياس Macro-F1."],
-  ["Bootcamp", "Trained a CNN from scratch in PyTorch for Intel scene image classification, and fine-tuned ResNet18 with transfer learning for flower images.", "المعسكر", "دربت شبكة CNN من الصفر بـ PyTorch لتصنيف صور مشاهد Intel، وضبطت ResNet18 بالتعلم بالنقل لتصنيف صور الزهور."],
-  ["Bootcamp", "Labs covered backpropagation from scratch, transformers, YOLOS object detection, ViT, CLIP, Whisper and LangGraph agents.", "المعسكر", "شملت المعامل الانتشار العكسي من الصفر، والمحوّلات، وكشف الأجسام بـ YOLOS، وViT وCLIP وWhisper، ووكلاء LangGraph."],
   ["PMO role", "As Project Management Officer at Premium Residency Center, managed 20+ digital transformation projects from planning and scheduling to delivery and closure.", "دور PMO", "بصفتي مسؤول مكتب إدارة المشاريع في مركز الإقامة المميزة، أدرت أكثر من 20 مشروع تحول رقمي من التخطيط إلى التسليم والإغلاق."],
   ["PMO role", "Tracked KPIs, risks and milestones in recurring status reports for leadership and stakeholders.", "دور PMO", "تابعت مؤشرات الأداء والمخاطر والمعالم في تقارير حالة دورية للقيادة وأصحاب المصلحة."],
   ["PMO role", "Governed change requests and reviewed deliverables, contracts and completion certificates for compliance.", "دور PMO", "حوكمت طلبات التغيير وراجعت المخرجات والعقود وشهادات الإنجاز للتأكد من الامتثال."],
@@ -588,7 +558,7 @@ const FACTS = [
   ["Education", "B.Sc. in Computer Science from King Saud University, May 2025, with coursework in AI, algorithms, databases and statistics.", "التعليم", "بكالوريوس علوم الحاسب من جامعة الملك سعود، مايو 2025، مع مقررات في الذكاء الاصطناعي والخوارزميات وقواعد البيانات والإحصاء."],
   ["Certifications", "Certified Associate in Project Management (CAPM) from PMI in 2026, plus the Saudi Digital Academy Data Science Program and Stanford's Supervised Machine Learning course.", "الشهادات", "شهادة CAPM في إدارة المشاريع من PMI عام 2026، وبرنامج علم البيانات من الأكاديمية السعودية الرقمية، ودورة تعلم الآلة الموجّه من ستانفورد."],
   ["Languages", "Arabic native speaker with professional working proficiency in English.", "اللغات", "العربية لغتي الأم، وأتقن الإنجليزية بمستوى مهني."],
-  ["Toolbox", "Works daily in Python, SQL, PyTorch, Hugging Face Transformers, scikit-learn, pandas, FAISS, LangGraph, Power BI and Git.", "الأدوات", "أعمل يومياً بـ Python وSQL وPyTorch وHugging Face Transformers وscikit-learn وpandas وFAISS وLangGraph وPower BI وGit."],
+  ["Toolbox", "Works daily in Python, SQL, PyTorch, Hugging Face Transformers, scikit-learn, pandas, FAISS, Power BI and Git.", "الأدوات", "أعمل يومياً بـ Python وSQL وPyTorch وHugging Face Transformers وscikit-learn وpandas وFAISS وPower BI وGit."],
   ["Availability", "Saudi national based in Riyadh, available to start immediately in AI, ML or data roles.", "الجاهزية", "سعودي مقيم في الرياض، ومتاح للبدء فوراً في وظائف الذكاء الاصطناعي وتعلم الآلة والبيانات."],
   ["Teamwork", "Built both Mirqab and Deraa in teams of 4, and coordinated business and technical teams across 20+ projects.", "العمل الجماعي", "بنيت مرقاب ودرع ضمن فرق من 4 أشخاص، ونسّقت بين فرق الأعمال والتقنية في أكثر من 20 مشروعاً."]
 ];
@@ -599,9 +569,9 @@ const SYN = {
   invent: "invented evidence verbatim guard",
   fake: "invented evidence verbatim guard",
   trust: "evidence verbatim proof fact-checked operator",
-  vision: "detects tracks images video plates cnn yolos vit clip calligraphy",
-  cv: "detects tracks images video plates cnn yolos",
-  image: "images detects cnn classification",
+  vision: "detects tracks images video plates",
+  cv: "detects tracks images video plates",
+  image: "images detects plates",
   camera: "camera feeds video detects",
   drone: "drones uavs mirqab",
   uav: "drones uavs",
@@ -609,12 +579,11 @@ const SYN = {
   rag: "retrieval rag bm25 embeddings faiss reranker passages",
   retriev: "retrieval bm25 embeddings faiss reranker passages ndcg",
   search: "retrieval semantic bm25 embeddings passages ndcg",
-  arabic: "arabic arabert calligraphy",
+  arabic: "arabic arabert",
   nlp: "arabert classifier embeddings passages text",
   language: "arabert llm english arabic",
-  llm: "llm qwen rag agent langgraph judge",
+  llm: "llm rag judge local",
   generative: "llm rag reports",
-  agent: "langgraph agent",
   pmo: "pmo projects kpis milestones risks change",
   manag: "managed projects kpis milestones risks pmo",
   project: "projects pmo delivery",
@@ -624,7 +593,7 @@ const SYN = {
   dashboard: "dashboards power bi dashboard",
   bi: "power bi dashboards",
   result: "ap50 ndcg recall improving 51 invented",
-  metric: "ap50 ndcg recall macro-f1",
+  metric: "ap50 baseline invented",
   number: "ap50 ndcg recall 51 invented",
   secur: "cybersecurity nca controls compliant policies",
   cyber: "cybersecurity nca controls",
@@ -646,21 +615,19 @@ const SYN = {
   "يختلق": "invented evidence verbatim guard دليل اقتباس حرفي",
   "هلوس": "invented evidence verbatim guard دليل اقتباس حرفي حارس",
   "يخترع": "invented evidence verbatim دليل اقتباس حرفي",
-  "رؤي": "detects tracks images video plates cnn yolos يكتشف يتتبع صور فيديو لوحات",
-  "حاسوبي": "detects tracks images video plates cnn يكتشف صور فيديو لوحات",
-  "صور": "images detects cnn صور يكتشف",
+  "رؤي": "detects tracks images video plates يكتشف يتتبع صور فيديو لوحات",
+  "حاسوبي": "detects tracks images video plates يكتشف صور فيديو لوحات",
+  "صور": "images detects plates صور يكتشف",
   "كاميرا": "camera video detects فيديو يكتشف",
   "درون": "drones uavs درونات",
   "مسير": "drones uavs درونات",
   "بحث": "retrieval semantic bm25 embeddings ndcg استرجاع دلالي",
   "استرجاع": "retrieval bm25 embeddings faiss ndcg استرجاع",
   "دلالي": "semantic retrieval embeddings دلالي",
-  "عربي": "arabic arabert calligraphy عربي خطوط",
+  "عربي": "arabic arabert عربي",
   "معالج": "arabert classifier passages policies مقاطع سياسات نموذج",
-  "لغوي": "llm arabert qwen نموذج لغوي",
+  "لغوي": "llm arabert نموذج لغوي",
   "لغه": "arabert llm english arabic",
-  "وكيل": "langgraph agent وكيل",
-  "وكلاء": "langgraph agent وكيل",
   "مشاريع": "pmo projects kpis milestones مشاريع اداره مؤشرات",
   "مشروع": "pmo projects مشاريع اداره",
   "اداره": "pmo projects managed مشاريع اداره",
@@ -763,17 +730,17 @@ const UI = {
         q0: "كيف تمنع الذكاء الاصطناعي من اختلاق المعلومات؟",
         ex: ["كيف تمنع الذكاء الاصطناعي من اختلاق المعلومات؟", "خبرة في الرؤية الحاسوبية", "معالجة اللغة العربية", "الاسترجاع وRAG", "إدارة المشاريع", "تحليل البيانات ولوحات Power BI", "متى تقدر تبدأ؟"] }
 };
-const COLS = { en: ["Mirqab", "Deraa", "Trip agent", "AutoGate", "PMO role", "SAIP internship"],
-               ar: ["مرقاب", "درع", "وكيل الرحلات", "AutoGate", "دور PMO", "تدريب SAIP"] };
-const COL_LINKS = ["#mirqab", "#deraa", null, null, "#path", "#path"];
+const COLS = { en: ["Mirqab", "Deraa", "AutoGate", "PMO role", "SAIP internship"],
+               ar: ["مرقاب", "درع", "AutoGate", "دور PMO", "تدريب SAIP"] };
+const COL_LINKS = ["#mirqab", "#deraa", null, "#path", "#path"];
 const SKILLS = [
-  [["Computer vision", "الرؤية الحاسوبية"], [1, 0, 0, 1, 0, 0]],
-  [["Retrieval and RAG", "الاسترجاع وRAG"], [1, 1, 0, 0, 0, 0]],
-  [["LLMs and agents", "النماذج اللغوية والوكلاء"], [1, 1, 1, 0, 0, 0]],
-  [["Arabic NLP", "معالجة اللغة العربية"], [0, 1, 0, 0, 0, 0]],
-  [["Evaluation against baselines", "التقييم مقابل نقاط المقارنة"], [1, 1, 0, 0, 0, 0]],
-  [["Dashboards and web apps", "لوحات المعلومات وتطبيقات الويب"], [1, 0, 0, 1, 0, 1]],
-  [["Reporting and delivery", "التقارير والتسليم"], [0, 0, 0, 0, 1, 1]]
+  [["Computer vision", "الرؤية الحاسوبية"], [1, 0, 1, 0, 0]],
+  [["Retrieval and RAG", "الاسترجاع وRAG"], [1, 1, 0, 0, 0]],
+  [["LLM applications", "تطبيقات النماذج اللغوية"], [1, 1, 0, 0, 0]],
+  [["Arabic NLP", "معالجة اللغة العربية"], [0, 1, 0, 0, 0]],
+  [["Evaluation against baselines", "التقييم مقابل نقاط المقارنة"], [1, 1, 0, 0, 0]],
+  [["Dashboards and web apps", "لوحات المعلومات وتطبيقات الويب"], [1, 0, 1, 0, 1]],
+  [["Reporting and delivery", "التقارير والتسليم"], [0, 0, 0, 1, 1]]
 ];
 
 const resultsEl = document.getElementById("results");
