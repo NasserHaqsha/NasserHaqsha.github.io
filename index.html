@@ -347,7 +347,7 @@ footer { padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: .8rem; ba
       <div class="ask-intro">
         <h2 id="ask-title" data-ar="اسأل أعمالي">Ask my work a question</h2>
         <p class="sub" data-ar="الإجابات تأتي فقط من حقائق عن مشاريعي وأدواري، بالعربي أو الإنجليزي.">Answers come only from facts about my projects and roles, in English or Arabic.</p>
-        <p class="how" data-ar="هذا المربع يشغّل خوارزمية BM25 مع قائمة مرادفات صغيرة على &lt;span class=&quot;fc&quot;&gt;26&lt;/span&gt; حقيقة من سيرتي، داخل متصفحك. لا يولّد أي نص: كل إجابة جملة كتبتها أنا، مرتبة حسب صلتها بسؤالك.">This box runs BM25 with a small synonym list over <span class="fc">26</span> facts from my CV, in your browser. It generates nothing: every answer is a sentence I wrote, ranked by relevance.</p>
+        <p class="how" data-ar="هذا المربع يشغّل خوارزمية BM25 مع قائمة مرادفات صغيرة على &lt;span class=&quot;fc&quot;&gt;27&lt;/span&gt; حقيقة من سيرتي، داخل متصفحك. لا يولّد أي نص: كل إجابة جملة كتبتها أنا، مرتبة حسب صلتها بسؤالك.">This box runs BM25 with a small synonym list over <span class="fc">27</span> facts from my CV, in your browser. It generates nothing: every answer is a sentence I wrote, ranked by relevance.</p>
       </div>
       <div class="ask" role="group" aria-labelledby="ask-title">
         <form id="ask-form" role="search">
@@ -373,7 +373,7 @@ footer { padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: .8rem; ba
         <div>
           <div class="glyph" lang="ar">مرقاب</div>
           <h3 data-ar="مرقاب: نظام إنذار مبكر بالذكاء الاصطناعي لتهديدات الطائرات المسيّرة">Mirqab: AI early-warning system for UAV threats</h3>
-          <p class="meta" data-ar="مشروع تخرج معسكر AIEP، فريق من 4، أكتوبر إلى نوفمبر 2026">AIEP capstone, team of 4, Oct to Nov 2026</p>
+          <p class="meta" data-ar="مشروع تخرج معسكر AIEP، فريق من 4، أكتوبر إلى نوفمبر 2026. المركز الأول لأفضل مشروع في المعسكر">AIEP capstone, team of 4, Oct to Nov 2026. 1st place, best project in the bootcamp</p>
           <span class="tag-private" data-ar="الكود خاص. العرض التجريبي عند الطلب.">Private code. Demo on request.</span>
         </div>
         <div class="body-col">
@@ -401,7 +401,7 @@ footer { padding-block: 1.5rem 2.5rem; color: var(--muted); font-size: .8rem; ba
         <div>
           <div class="glyph" lang="ar">درع</div>
           <h3 data-ar="درع: محرك امتثال للأمن السيبراني بالذكاء الاصطناعي">Deraa: AI cybersecurity compliance engine</h3>
-          <p class="meta" data-ar="مشروع ضمن معسكر AIEP، فريق من 4، 2026">AIEP project, team of 4, 2026</p>
+          <p class="meta" data-ar="مشروع شخصي بنيته بمفردي، 2026">Personal project, built solo, 2026</p>
         </div>
         <div class="body-col">
           <p data-ar="يقرأ سياسات الأمن السيبراني للشركة بالعربية أو الإنجليزية ويفحصها مقابل ضوابط الهيئة الوطنية للأمن السيبراني NCNICC-1:2025. كل حكم يأتي مع اقتباس حرفي من السياسة كدليل.">Reads a company's cybersecurity policies in Arabic or English and checks them against the NCA's NCNICC-1:2025 controls. Every verdict comes with a verbatim quote from the policy as proof.</p>
@@ -541,13 +541,14 @@ const FACTS = [
   ["Mirqab", "Writes fact-checked incident reports with an offline RAG pipeline, with 0 invented numbers across 12 tests.", "مرقاب", "يكتب تقارير حوادث مدققة عبر خط RAG يعمل دون اتصال، بلا أي رقم مختلق في 12 اختباراً."],
   ["Mirqab", "Raises threat alerts with evidence close-ups, and a human operator confirms or dismisses every incident.", "مرقاب", "يطلق تنبيهات التهديد مع لقطات مقرّبة كدليل، ويؤكد المشغّل البشري كل حادثة أو يرفضها."],
   ["Mirqab", "Ships an Arabic and English web platform with an operations dashboard, an incident log and face blurring for privacy.", "مرقاب", "منصة ويب بالعربية والإنجليزية فيها لوحة عمليات وسجل حوادث وتمويه للوجوه لحماية الخصوصية."],
-  ["Mirqab", "Built as the AIEP capstone in a team of 4, from October to November 2026.", "مرقاب", "بُني كمشروع تخرج معسكر AIEP ضمن فريق من 4 أشخاص بين أكتوبر ونوفمبر 2026."],
+  ["Mirqab", "Built as the AIEP capstone in a team of 4, from October to November 2026, and won 1st place for the best project in the bootcamp.", "مرقاب", "بُني كمشروع تخرج معسكر AIEP ضمن فريق من 4 أشخاص بين أكتوبر ونوفمبر 2026، وفاز بالمركز الأول لأفضل مشروع في المعسكر."],
   ["Deraa", "Checks company cybersecurity policies in Arabic or English against the NCA NCNICC-1:2025 controls: 65 main and 47 sub-controls.", "درع", "يفحص سياسات الأمن السيبراني للشركات بالعربية أو الإنجليزية مقابل ضوابط الهيئة الوطنية للأمن السيبراني NCNICC-1:2025: ‏65 ضابطاً رئيسياً و47 ضابطاً فرعياً."],
   ["Deraa", "Rules each control compliant, partial or non-compliant, with a verbatim quote from the policy as proof.", "درع", "يحكم على كل ضابط بأنه ممتثل أو ممتثل جزئياً أو غير ممتثل، مع اقتباس حرفي من السياسة كدليل."],
   ["Deraa", "Uses hybrid retrieval: BM25 plus BGE-M3 embeddings in FAISS, with a reranker on top.", "درع", "يستخدم استرجاعاً هجيناً: BM25 مع تضمينات BGE-M3 في FAISS، وفوقها نموذج لإعادة الترتيب."],
   ["Deraa", "A fine-tuned AraBERT classifier routes Arabic policy passages to 22 subdomains, benchmarked against a TF-IDF baseline.", "درع", "نموذج AraBERT مضبوط يوجّه مقاطع السياسات العربية إلى 22 مجالاً فرعياً، مقارنةً بنموذج TF-IDF أساسي."],
   ["Deraa", "A local LLM judge returns structured JSON behind an evidence guard that blocks hallucinations by checking every quote exists word for word; scores are computed in code, not by the LLM.", "درع", "نموذج لغوي محلي يصدر أحكامه بصيغة JSON منظمة، وخلفه حارس أدلة يمنع الهلوسة بالتحقق من وجود كل اقتباس حرفياً، ودرجات الامتثال تُحسب بالكود لا بالنموذج."],
   ["Deraa", "Runs fully offline on local models, chosen over a cloud API for reliability and data privacy.", "درع", "يعمل بالكامل دون اتصال على نماذج محلية، لموثوقية أعلى وحماية خصوصية البيانات."],
+  ["Deraa", "Built solo as a personal project, outside the bootcamp, in 2026.", "درع", "بنيته بمفردي كمشروع شخصي خارج المعسكر عام 2026."],
   ["AutoGate", "KSU graduation project: a touch-free parking gate that reads license plates in real time with computer vision, logs entries in MySQL and shows them on a PHP web dashboard.", "AutoGate", "مشروع تخرجي من جامعة الملك سعود: بوابة مواقف تقرأ لوحات السيارات لحظياً بالرؤية الحاسوبية، وتسجل الدخول في MySQL مع لوحة تحكم PHP."],
   ["PMO role", "As Project Management Officer at Premium Residency Center, managed 20+ digital transformation projects from planning and scheduling to delivery and closure.", "دور PMO", "بصفتي مسؤول مكتب إدارة المشاريع في مركز الإقامة المميزة، أدرت أكثر من 20 مشروع تحول رقمي من التخطيط إلى التسليم والإغلاق."],
   ["PMO role", "Tracked KPIs, risks and milestones in recurring status reports for leadership and stakeholders.", "دور PMO", "تابعت مؤشرات الأداء والمخاطر والمعالم في تقارير حالة دورية للقيادة وأصحاب المصلحة."],
@@ -561,7 +562,7 @@ const FACTS = [
   ["Languages", "Arabic native speaker with professional working proficiency in English.", "اللغات", "العربية لغتي الأم، وأتقن الإنجليزية بمستوى مهني."],
   ["Toolbox", "Works daily in Python, SQL, PyTorch, Hugging Face Transformers, scikit-learn, pandas, FAISS, Power BI and Git.", "الأدوات", "أعمل يومياً بـ Python وSQL وPyTorch وHugging Face Transformers وscikit-learn وpandas وFAISS وPower BI وGit."],
   ["Availability", "Saudi national based in Riyadh, available to start immediately in AI, ML or data roles.", "الجاهزية", "سعودي مقيم في الرياض، ومتاح للبدء فوراً في وظائف الذكاء الاصطناعي وتعلم الآلة والبيانات."],
-  ["Teamwork", "Built both Mirqab and Deraa in teams of 4, and coordinated business and technical teams across 20+ projects.", "العمل الجماعي", "بنيت مرقاب ودرع ضمن فرق من 4 أشخاص، ونسّقت بين فرق الأعمال والتقنية في أكثر من 20 مشروعاً."]
+  ["Teamwork", "Built Mirqab in a team of 4, and coordinated business and technical teams across 20+ projects.", "العمل الجماعي", "بنيت مرقاب ضمن فريق من 4 أشخاص، ونسّقت بين فرق الأعمال والتقنية في أكثر من 20 مشروعاً."]
 ];
 
 const SYN = {
@@ -651,7 +652,9 @@ const SYN = {
   "ارقام": "ap50 ndcg recall 51 مختلق",
   "دق": "ap50 accuracy دقه",
   "فريق": "team teams فريق فرق",
-  "جماعي": "team teams فريق فرق"
+  "جماعي": "team teams فريق فرق",
+  "شخصي": "personal solo شخصي بمفردي",
+  "لحالي": "personal solo شخصي بمفردي"
 };
 
 const STOP_EN = "ai thing things up make making made a an the and or of to in on for with by from at as is are was were be been it its this that these those do does did you your yours he his him i me my we our they them their how what which who whom whose why when where can could would should will about into than then so not no any some more most very has have had just also there here".split(" ");
